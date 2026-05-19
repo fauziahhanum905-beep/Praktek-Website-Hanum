@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Spiderman Universe</title>
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+<!-- ICON (DITAMBAHKAN) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, #1a0000, #000);
+    color: white;
+}
+
+/* NAVBAR */
+nav {
+    background: rgba(0,0,0,0.8);
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    padding: 10px 20px;
+    border: 1px solid red;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: red;
+}
+
+/* SECTION */
+section {
+    padding: 80px 25px;
+}
+
+h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    font-size: 42px;
+    color: red;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.hero img {
+    width: 260px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px red;
+}
+
+/* CARD */
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: #111;
+    width: 260px;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px red;
+}
+
+.card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.card h3 {
+    margin: 15px 0 5px;
+    text-align: center;
+}
+
+.rating {
+    text-align: center;
+    color: gold;
+}
+
+.btn {
+    display: block;
+    margin: 15px auto;
+    padding: 8px 15px;
+    border: none;
+    background: red;
+    color: white;
+    border-radius: 20px;
+}
+
+/* ABOUT */
+.about {
+    max-width: 900px;
+    margin: auto;
+}
+
+.movie {
+    background: #111;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-left: 5px solid red;
+    border-radius: 10px;
+}
+
+.movie h3 {
+    font-family: 'Bebas Neue';
+    font-size: 26px;
+    color: red;
+    margin-bottom: 15px;
+}
+
+.movie p {
+    margin-bottom: 12px;
+    line-height: 1.8;
+    color: #ddd;
+}
+
+/* CONTACT */
+.contact {
+    text-align: center;
+}
+
+.contact p {
+    margin: 12px 0;
+    font-size: 16px;
+}
+
+/* ========================= */
+/* TAMBAHAN EFEK KILAUAN */
+/* ========================= */
+
+body {
+    overflow-x: hidden;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255,0,0,0.5), transparent);
+    top: -120px;
+    left: -120px;
+    filter: blur(100px);
+    animation: glowMove 6s infinite alternate;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255,0,0,0.4), transparent);
+    bottom: -120px;
+    right: -120px;
+    filter: blur(100px);
+    animation: glowMove 8s infinite alternate;
+    z-index: -1;
+}
+
+@keyframes glowMove {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(60px,60px); }
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+}
+
+.modal-content {
+    background: #111;
+    margin: 15% auto;
+    padding: 20px;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 10px;
+}
+
+.close {
+    float: right;
+    font-size: 25px;
+    cursor: pointer;
+    color: red;
+}
+</style>
+</head>
+<body>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section id="home">
+<h1>Welcome to Spiderman Universe</h1>
+
+<div class="hero">
+<img src="https://getwallpapers.com/wallpaper/full/b/e/5/1496783-spiderman-hd-wallpaper-1920x1080-1920x1080-for-desktop.jpg">
+</div>
+
+<div class="card-container">
+
+<div class="card">
+<img src="https://wallpapercave.com/wp/wp8392920.jpg" onclick="openModal('tobey')">
+<h3>Tobey Maguire</h3>
+<p class="rating">★★★★★</p>
+<button class="btn">See More</button>
+</div>
+
+<div class="card">
+<img src="https://c4.wallpaperflare.com/wallpaper/772/222/499/spider-man-the-amazing-spider-man-andrew-garfield-hd-wallpaper-preview.jpg" onclick="openModal('andrew')">
+<h3>Andrew Garfield</h3>
+<p class="rating">★★★★★</p>
+<button class="btn">See More</button>
+</div>
+
+<div class="card">
+<img src="https://images7.alphacoders.com/102/1024566.jpg" onclick="openModal('tom')">
+<h3>Tom Holland</h3>
+<p class="rating">★★★★★</p>
+<button class="btn">See More</button>
+</div>
+
+</div>
+</section>
+
+<section id="about">
+<h1>About</h1>
+
+<div class="about">
+
+<div class="movie">
+<h3>Tobey Maguire Trilogy</h3>
+<p><b>Spiderman (2002)</b> – Film ini menjadi awal perjalanan Peter Parker sebagai Spiderman. Ia belajar menggunakan kekuatannya sambil menghadapi musuh berbahaya, Green Goblin, yang juga memiliki hubungan personal dengan hidupnya.</p>
+<p><b>Spiderman 2 (2004)</b> – Di sini konflik semakin dalam. Peter mulai lelah dengan tanggung jawabnya sebagai pahlawan dan hampir menyerah, namun harus kembali melawan Doctor Octopus demi menyelamatkan kota.</p>
+<p><b>Spiderman 3 (2007)</b> – Cerita semakin kompleks dengan hadirnya sisi gelap dalam diri Peter akibat symbiote. Ia juga menghadapi banyak musuh sekaligus seperti Venom dan Sandman.</p>
+</div>
+
+<div class="movie">
+<h3>Andrew Garfield Series</h3>
+<p><b>The Amazing Spiderman (2012)</b> – Versi ini lebih fokus pada kehidupan remaja Peter, termasuk kisah cintanya dengan Gwen Stacy serta pencarian jati diri dan asal-usul keluarganya.</p>
+<p><b>The Amazing Spiderman 2 (2014)</b> – Film ini lebih emosional, menampilkan konflik besar, kehilangan yang mendalam, serta pertarungan melawan Electro dan Green Goblin.</p>
+</div>
+
+<div class="movie">
+<h3>Tom Holland MCU Series</h3>
+<p><b>Spiderman Homecoming (2017)</b> – Peter digambarkan sebagai remaja modern yang ingin membuktikan dirinya sebagai superhero sejati di bawah bimbingan Iron Man.</p>
+<p><b>Spiderman Far From Home (2019)</b> – Setelah kehilangan Iron Man, Peter mencoba menemukan jati dirinya sambil menghadapi ancaman baru yaitu Mysterio.</p>
+<p><b>Spiderman No Way Home (2021)</b> – Cerita puncak yang mempertemukan berbagai versi Spiderman dari multiverse, penuh aksi, emosi, dan nostalgia.</p>
+</div>
+
+<p style="margin-top:30px; line-height:1.8; color:#ccc;">
+Website ini dibuat sebagai media informasi dan hiburan bagi penggemar Spiderman. Selain menampilkan karakter dari berbagai generasi, website ini juga membantu memahami perkembangan cerita, konflik, dan keunikan masing-masing versi Spiderman.
+</p>
+
+</div>
+</section>
+
+<section id="contact" class="contact">
+<h1>Contact</h1>
+<p><i class="fab fa-instagram"></i> Instagram: <a href="https://www.instagram.com/fziahanum?igsh=bGZmeHUxdmhrcDcx" target="_blank" style="color:white; text-decoration:none;">@fziahanum</a></p>
+<p><i class="fab fa-whatsapp"></i> WhatsApp: 
+<a href="https://wa.me/6288213167589" target="_blank" style="color:white; text-decoration:none;">
++62 882-1316-7589
+</a>
+</p>
+<p><i class="fas fa-envelope"></i> Email: 
+<a href="mailto:fauziahhanum905@gmail.com" style="color:white; text-decoration:none;">
+fauziahhanum905@gmail.com
+</a>
+</p>
+</section>
+
+<!-- MODAL -->
+<div id="myModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <p id="modalText"></p>
+  </div>
+</div>
+
+<script>
+function openModal(actor) {
+    let text = "";
+
+    if(actor === "tobey"){
+        text = "Tobey Maguire (lahir 27 Juni 1975) adalah aktor dan produser Amerika Serikat yang mendunia berkat peran ikoniknya sebagai Peter Parker dalam trilogi Spider-Man (2002–2007) garapan Sam Raimi. Memulai karier dari peran pendukung di tahun 90-an, ia dikenal dengan akting natural dan sempat kembali sebagai Spider-Man di No Way Home (2021).";
+    }
+    else if(actor === "andrew"){
+        text = "Andrew Russell Garfield (lahir 20 Agustus 1983) adalah aktor Inggris-Amerika yang terkenal karena perannya dalam The Amazing Spider-Man (2012), The Social Network (2010), dan Tick, Tick... Boom! (2021). Lahir di Los Angeles dan dibesarkan di Inggris, ia memenangkan Golden Globe dan mendapat nominasi Oscar atas kemampuan aktingnya yang mendalam.";
+    }
+    else if(actor === "tom"){
+        text = "Tom Holland (lahir 1 Juni 1996) adalah aktor Inggris terkenal, terutama perannya sebagai Peter Parker/Spider-Man di Marvel Cinematic Universe sejak 2016. Memulai karier dari panggung teater, ia meraih popularitas lewat film The Impossible (2012) dan dikenal sebagai salah satu aktor muda paling sukses secara komersial.";
+    }
+
+    document.getElementById("modalText").innerText = text;
+    document.getElementById("myModal").style.display = "block";
+}
+
+function closeModal(){
+    document.getElementById("myModal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
